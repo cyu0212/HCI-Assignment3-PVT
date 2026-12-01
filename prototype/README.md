@@ -2,11 +2,11 @@
 
 HCI Assignment 3 – Task 2 prototype.
 
-You are dozing in the first class after lunch. Your eyes are nearly closed, the air conditioner hums and rain hits the window.
+You are dozing in the first class after lunch. Your eyes are nearly closed and rain hits the window.
 The only signal that matters is the teacher's **cough**: press **Space** as soon as you hear it.
 
 ## How to run
-1. Open `index.html` in Chrome or Edge. No installation or internet is needed: the teacher illustration and the cough recording are embedded in the file. The background noise is synthesized with the Web Audio API.
+1. Open `index.html` in Chrome or Edge. No installation or internet is needed: the teacher illustration and the cough recording are embedded in the file. The rain noise is synthesized with the Web Audio API.
 2. Use **wired** headphones or speakers. Bluetooth adds roughly 100–300 ms of output latency, which would inflate every RT.
 3. Optionally enter a participant ID, choose the noise level, keep the duration at **180 s or more**, then click "Start class".
 4. Press `Space` when you hear the cough. Press `Esc` to end early.
@@ -17,7 +17,7 @@ The only signal that matters is the teacher's **cough**: press **Space** as soon
 |---|---|
 | Stimulus | The teacher's two coughs (recorded sound, `assets/cough_two.wav`), fixed level and fixed position (front centre), so the SNR is constant. RT onset = the first audible sample of the first cough. |
 | Visuals | Drowsy first-person view; the teacher writes on the board with her back to the class. She turns around (`assets/teacher_front.png`) only as feedback after your response, so the visual never cues the stimulus. |
-| Background | Rain (left) and air conditioner with 60 Hz hum (right), random and independent of the trial schedule |
+| Background | Rain on the window (left side), continuous and independent of the trial schedule |
 | ISI | Uniform random 1–3 s, after a fixed 1 s feedback period (1.6 s after a lapse) |
 | Timing | The cough is scheduled on the audio clock (`AudioContext`). Its onset is mapped to `performance.now()` with `getOutputTimestamp()`, so output latency is included. RT = `keydown.timeStamp` − onset. |
 | False start | Press before the cough (premature), or RT < 100 ms |

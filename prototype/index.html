@@ -219,7 +219,7 @@
   <div class="card">
     <div class="kicker">A Cocktail-Party Psychomotor Vigilance Test</div>
     <h1>The First Class After Lunch<span>1:20 PM · rain outside</span></h1>
-    <p class="lead">It's the first class after lunch. The air conditioner hums, rain keeps tapping on the window, and your eyelids grow heavier… You can barely keep your eyes open, so you <b>rely on your ears</b>. The teacher is writing on the board with her back to the class. The moment you pick out her <b>two coughs</b> from the noise, she is about to turn around: press <kbd>Space</kbd> and sit up straight!</p>
+    <p class="lead">It's the first class after lunch. Rain keeps tapping on the window, and your eyelids grow heavier… You can barely keep your eyes open, so you <b>rely on your ears</b>. The teacher is writing on the board with her back to the class. The moment you pick out her <b>two coughs</b> from the noise, she is about to turn around: press <kbd>Space</kbd> and sit up straight!</p>
     <div class="concept"><b>The cocktail-party effect</b>: picking out the one sound that matters from the noise.</div>
     <div class="rules">
       <div class="rule"><b>✅ Hear the cough → press Space</b>The faster you respond, the more alert you are.</div>
@@ -402,15 +402,10 @@ const AudioEng = {
     const gain=v=>{const g=ctx.createGain(); g.gain.value=v; return g;};
     const pan=p=>{const s=ctx.createStereoPanner(); s.pan.value=p; return s;};
     const white = this.makeBuffer(4, (i,n,r)=>r()*2-1, 11);
-    let last=0; const brown = this.makeBuffer(5, (i,n,r)=>{ last=(last+0.02*(r()*2-1))/1.02; return last*3.5; }, 23);
     // Rain (window, left): hiss + body, with a slow independent swell
     const rainG = gain(0.16); loop(white, filt('highpass',1100), filt('lowpass',7000), rainG, pan(-0.55));
     loop(white, filt('lowpass',1400), gain(0.10), pan(-0.45));
     const lfo = ctx.createOscillator(); lfo.frequency.value=0.07; const lg=gain(0.05); lfo.connect(lg); lg.connect(rainG.gain); lfo.start(); this.amb.push(lfo);
-    // Air conditioner (right): low rumble + 60 Hz mains hum + slow fan wobble
-    const acG = gain(0.55); loop(brown, filt('lowpass',320), acG, pan(0.45));
-    const fan = ctx.createOscillator(); fan.frequency.value=0.23; const fg=gain(0.08); fan.connect(fg); fg.connect(acG.gain); fan.start(); this.amb.push(fan);
-    [[60,.025],[120,.012]].forEach(([f,v])=>{const o=ctx.createOscillator(); o.frequency.value=f; const g=gain(v), p=pan(0.45); o.connect(g); g.connect(p); p.connect(this.noiseBus); o.start(); this.amb.push(o);});
     // Rain drops on the window: random, independent of the trial schedule
     const r = Math.random;
     this.dropTimer = setInterval(()=>{
