@@ -1,6 +1,7 @@
 # The First Class After Lunch: A Cocktail-Party PVT
 
-HCI Assignment 3 (Vigilance and PVT), National Tsing Hua University, Autumn 2026 · 115034578 陳育柔
+HCI Assignment 3 (Vigilance and PVT)
+115034578 陳育柔
 
 An auditory Psychomotor Vigilance Test (PVT) disguised as a familiar scene: you are dozing in the first class after lunch, rain is falling outside, and the only thing that matters is the teacher's cough. Hear it in the noise, press **Space**, and sit up before she turns around.
 
