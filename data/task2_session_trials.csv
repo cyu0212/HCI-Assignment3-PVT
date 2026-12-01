@@ -1,0 +1,62 @@
+trial,status,rt_ms,isi_ms,onset_session_ms,press_ms,timeout,timing
+1,lapse,731.7,2609.3,4647.8,,false,outputTimestamp
+2,valid,410.4,1571.1,8588.3,,false,outputTimestamp
+3,valid,386.5,1196.9,11235.4,,false,outputTimestamp
+4,valid,320.5,1490.2,14147.4,,false,outputTimestamp
+5,valid,386.6,1184.5,16692.5,,false,outputTimestamp
+6,valid,298.2,2533.2,20651.7,,false,outputTimestamp
+7,valid,301.3,2393.3,24381.2,,false,outputTimestamp
+8,valid,361.3,1070.1,26788.7,,false,outputTimestamp
+9,valid,339,2261.6,30449.4,,false,outputTimestamp
+10,valid,324.9,2699.9,34527.7,,false,outputTimestamp
+11,valid,345.5,1331.9,37229.1,,false,outputTimestamp
+12,valid,306.1,1819.3,40436.6,,false,outputTimestamp
+13,valid,308,1356.6,43133.8,,false,outputTimestamp
+14,valid,331.7,2645,47123.5,,false,outputTimestamp
+15,valid,309.4,2146.2,50643.5,,false,outputTimestamp
+16,lapse,568.2,2393.6,54381.5,,false,outputTimestamp
+17,valid,428.8,1839.9,58427.8,,false,outputTimestamp
+18,valid,438.7,1285.8,61172.4,,false,outputTimestamp
+19,valid,327,1925.5,64572.1,,false,outputTimestamp
+20,valid,323.9,2212.8,68149.9,,false,outputTimestamp
+21,valid,363,2554.7,72062.6,,false,outputTimestamp
+22,valid,316.1,2956,76413.2,,false,outputTimestamp
+23,valid,336.1,1879.9,79646.5,,false,outputTimestamp
+24,valid,371.5,2878,83895.2,,false,outputTimestamp
+25,valid,289.6,2445.6,87753.5,,false,outputTimestamp
+26,valid,380,1244.6,90323.2,,false,outputTimestamp
+27,valid,313.5,2077.1,93814.4,,false,outputTimestamp
+28,valid,342.4,2631.5,97798.1,,false,outputTimestamp
+29,valid,369.7,1332.3,100520.2,,false,outputTimestamp
+30,valid,331,2092.5,104019.1,,false,outputTimestamp
+31,valid,309.7,2864.1,108251.9,,false,outputTimestamp
+32,valid,376.2,1543.1,111141.7,,false,outputTimestamp
+33,valid,350.6,2321.2,114879.8,,false,outputTimestamp
+34,valid,379.4,1362.5,117630.4,,false,outputTimestamp
+35,valid,310.4,2118.1,121164.7,,false,outputTimestamp
+36,valid,334.8,2567.4,125075.3,,false,outputTimestamp
+37,valid,305.4,2138.3,128584.8,,false,outputTimestamp
+38,valid,306,2291.5,132218.1,,false,outputTimestamp
+39,valid,340.1,1405.5,134964.2,,false,outputTimestamp
+40,valid,282,2599.4,138947.4,,false,outputTimestamp
+41,valid,312.8,2077,142344.9,,false,outputTimestamp
+42,valid,295,2394,146091.2,,false,outputTimestamp
+43,valid,327.4,1348,148765.2,,false,outputTimestamp
+44,valid,299.3,1692.6,151819.3,,false,outputTimestamp
+45,premature,,2677.3,155835.9,2347.5,false,outputTimestamp
+46,valid,303.1,1501,158008.9,,false,outputTimestamp
+47,valid,365.6,1084.7,160432.5,,false,outputTimestamp
+48,valid,299.4,1560.6,163399.2,,false,outputTimestamp
+49,valid,299.7,2178.2,166915.5,,false,outputTimestamp
+50,valid,323.5,2887.6,171139.6,,false,outputTimestamp
+51,valid,335.3,1278.9,173776.2,,false,outputTimestamp
+52,valid,306.8,1981.8,177129.8,,false,outputTimestamp
+53,valid,309.1,2733.5,181212.1,,false,outputTimestamp
+# metric,value
+# mean_1/RT,2.96
+# 1/RT500,3.02
+# 1/RT_variability(P90-P10),0.75
+# false_RT_pct,1.9
+# lapses,2
+# fastest10_1/RT,3.42
+# slowest10_1/RT,2.03

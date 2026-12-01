@@ -1,0 +1,12 @@
+﻿section,measure,value
+trial statistics,Total trials,53
+trial statistics,Valid trials (100-499 ms),50
+trial statistics,Error trials: false starts (premature or RT < 100 ms),1
+trial statistics,Error trials: lapses (RT >= 500 ms),2
+PVT metrics,1/RT (s^-1),2.96
+PVT metrics,1/RT500 (s^-1),3.02
+PVT metrics,"1/RT variability, P90 - P10 (s^-1)",0.75
+PVT metrics,False RT (%),1.9
+PVT metrics,Lapses,2 (3.8% of responses)
+PVT metrics,"Fastest 10% (5 responses), mean 1/RT (s^-1)",3.42
+PVT metrics,"Slowest 10% (5 responses), mean 1/RT (s^-1)",2.03
