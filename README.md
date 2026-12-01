@@ -1,61 +1,55 @@
-# The First Class After Lunch: A Cocktail-Party PVT
+# Human-Computer Interaction · Assignment 3 – Vigilance and PVT
 
-HCI Assignment 3 (Vigilance and PVT)<br>
-115034578 陳育柔
+**115034578 陳育柔**
 
-An auditory Psychomotor Vigilance Test (PVT) disguised as a familiar scene: you are dozing in the first class after lunch, rain is falling outside, and the only thing that matters is the teacher's cough. Hear it in the noise, press **Space**, and sit up before she turns around.
+This repository holds the full report and code for Assignment 3. The report is split into two pages:
 
-**Live demo:** https://claude.ai/artifact/TsBkskVMWkYXrTVtxWs9tE
-
-![Start screen](screenshots/start_screen.jpg)
-
-| Waiting for the cough | After a response |
+| | Contents |
 | --- | --- |
-| ![Waiting view](screenshots/waiting_view.jpg) | ![Feedback](screenshots/feedback.jpg) |
+| **[Task 1. Baseline Experience: Brief Psychomotor Vigilance Test (PVT-B)](TASK1.md)** | Running the PsyToolkit PVT-B with a friend, the raw data, and the analysis: trial statistics and the seven PVT metrics |
+| **[Task 2. Design & Prototype: A PVT-Based Game or Interactive System](TASK2.md)** | *The First Class After Lunch*, an auditory cocktail-party PVT: design rationale, PVT validity, screenshots, demo video, and the results of a 3-minute test session |
 
-## How to run
-1. Open `prototype/index.html` in Chrome or Edge. No installation or internet needed; the teacher illustration and the cough recording are embedded.
-2. Use **wired** headphones or speakers (Bluetooth adds roughly 100–300 ms of delay).
-3. Keep the session at 180 s or longer, click **Start class**, and press **Space** whenever you hear the cough.
-4. At the bell, the report card shows the seven PVT metrics; **Download raw data (CSV)** saves every trial.
+## Quick links
 
-## PVT design
-| Requirement | Implementation |
-| --- | --- |
-| Random ISI | Uniform 1–3 s after a fixed 1 s feedback period |
-| RT logging | Cough scheduled on the Web Audio clock; onset mapped with `getOutputTimestamp()`, so output latency is included |
-| False start | Press before the cough, or RT < 100 ms |
-| Lapse | RT ≥ 500 ms (no response within 10 s = 10,000 ms) |
-| Constant stimulus | Same two-cough recording, fixed level and position, so the signal-to-noise ratio never changes |
-| No visual cue | The scene changes only after a response |
-| Feedback | Report card with trial counts, the seven PVT metrics (Lecture 6), RT over time, CSV export |
+- **Play the prototype:** https://claude.ai/artifact/TsBkskVMWkYXrTVtxWs9tE
+- **Demo video (30 s):** https://drive.google.com/file/d/1BGndqSUn1jK0a983sieNP6npv8X_XNQo/view?usp=drive_link
+- **Task 1 session video:** https://drive.google.com/file/d/1K6xK7rwxoDMLKM6qhwL-EsgdiebC9Xn6/view?usp=drive_link
 
-## Analysis script
-`analysis/pvt_analysis.py` computes the trial statistics and the seven PVT metrics (1/RT, 1/RT500, 1/RT variability, False RT, Lapses, Fastest 10%, Slowest 10%) from either PsyToolkit PVT-B data or the prototype's CSV.
+<img src="screenshots/feedback.jpg" width="640" alt="The First Class After Lunch: feedback after a response">
 
-```
-python analysis/pvt_analysis.py data/pvtb.data.2026-115034578.txt
-python analysis/pvt_analysis.py data/task2_session_trials.csv --plot data/task2_rt_by_trial.png
-```
-Python 3; `matplotlib` only for `--plot`, `openpyxl` only for .xlsx input.
+## Results at a glance
 
-## Results
-| | Task 1: PsyToolkit PVT-B | Task 2: this prototype |
-| --- | --- | --- |
+| | Task 1: PsyToolkit PVT-B | Task 2: The First Class After Lunch |
+| --- | :---: | :---: |
 | Trials | 64 | 53 |
 | Valid / false starts / lapses | 55 / 4 / 5 | 50 / 1 / 2 |
 | 1/RT (s⁻¹) | 3.90 | 2.96 |
 | 1/RT500 (s⁻¹) | 4.15 | 3.02 |
 | 1/RT variability (s⁻¹) | 2.78 | 0.75 |
 | False RT | 6.7% | 1.9% |
-| Fastest 10% / Slowest 10% (s⁻¹) | 5.09 / 1.27 | 3.42 / 2.03 |
+| Lapses | 5 (8.3%) | 2 (3.8%) |
+| Fastest 10% (s⁻¹) | 5.09 | 3.42 |
+| Slowest 10% (s⁻¹) | 1.27 | 2.03 |
 
-![RT by trial](screenshots/task2_rt_by_trial.png)
+## How to run
+
+**Prototype:** open [`prototype/index.html`](prototype/index.html) in Chrome or Edge (no installation or internet needed). Use wired headphones or speakers, keep the session at 180 s or longer, click **Start class**, and press **Space** whenever you hear the cough.
+
+**Analysis** (Python 3; `matplotlib` only for `--plot`):
+
+```
+python analysis/pvt_analysis.py data/pvtb.data.2026-115034578.txt
+python analysis/pvt_analysis.py data/task2_session_trials.csv --plot data/task2_rt_by_trial.png
+```
 
 ## Repository structure
+
 ```
-prototype/    index.html (the game), README.md, assets/ (teacher illustration, cough recording)
-analysis/     pvt_analysis.py
-data/         Task 1 PsyToolkit raw data and Task 2 session data, with script outputs
-screenshots/  images used in this README
+README.md      this overview
+TASK1.md       Task 1 report
+TASK2.md       Task 2 report
+prototype/     index.html (the game), README.md, assets/ (teacher illustration, cough recording)
+analysis/      pvt_analysis.py
+data/          Task 1 PsyToolkit raw data and Task 2 session data, with script outputs
+screenshots/   figures used in the reports
 ```
